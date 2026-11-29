@@ -1,5 +1,6 @@
-## Unreleased
+## 0.7.0
 
+- Added `DeviceBusyException`, a new `LedgerCardanoResponseCodeException` subtype for status 0x6901 (it was an `UnknownResponseCodeException`). The Ledger answers every command with 0x6901 while it still shows the screen of an earlier request, e.g. a review the app stopped waiting for, until the user answers that screen on the device. Apps can now tell the user to finish or reject the request on the Ledger instead of showing a generic error. `LedgerCardanoResponseCodeException` is sealed, so an exhaustive `switch` over it needs a `DeviceBusyException()` case; a `switch` with a `default` keeps working unchanged
 - Example app: Kotlin 2.4.21 (was 2.4.20), the version the VESPR app uses. Library dependencies are unchanged, so consumers see no change
 - Example app: fixed `flutter build apk --release`, which failed in R8 with "Supplied proguard configuration does not exist". The build directory is now redirected in the root `build.gradle`, as in Flutter's app template, instead of at the end of `app/build.gradle`, where AGP had already resolved its default ProGuard files against the old directory
 - Toolchain: Flutter 3.50.1 (Dart 3.14.0) for development and the example app (`.tool-versions`); the minimum SDK constraints are unchanged

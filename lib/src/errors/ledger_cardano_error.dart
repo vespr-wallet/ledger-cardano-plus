@@ -22,6 +22,7 @@ sealed class LedgerCardanoResponseCodeException implements Exception {
     InvalidMessageSigningException(ledgerStatusCode: final ledgerStatusCode) => ledgerStatusCode,
     InvalidOpCertException(ledgerStatusCode: final ledgerStatusCode) => ledgerStatusCode,
     // ─────────────────────────────────────────────────────────────────────────
+    DeviceBusyException() => 0x6901,
     UnknownResponseCodeException(ledgerStatusCode: final ledgerStatusCode) => ledgerStatusCode,
   };
 
@@ -132,6 +133,9 @@ sealed class LedgerCardanoResponseCodeException implements Exception {
     // Swap
     0x6001 => SwapException(),
 
+    // Device busy (still showing a screen from an earlier request)
+    0x6901 => DeviceBusyException(),
+
     _ => UnknownResponseCodeException(ledgerStatusCode: statusCode),
   };
 }
@@ -236,6 +240,13 @@ class InvalidOpCertException extends LedgerCardanoResponseCodeException {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
+
+/// The device is busy: it still shows the screen of an earlier request (e.g. a
+/// review the app stopped waiting for) and answers every new command with
+/// 0x6901 until the user answers that screen on the device.
+class DeviceBusyException extends LedgerCardanoResponseCodeException {
+  DeviceBusyException() : super(message: "Device is busy");
+}
 
 class UnknownResponseCodeException extends LedgerCardanoResponseCodeException {
   final int ledgerStatusCode;

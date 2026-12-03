@@ -1,3 +1,7 @@
+## Unreleased
+
+- Example app: `universal_ble` 3.4.2 (was 3.4.0) in the example lockfile, transitive through `ledger_flutter_plus`. 3.4.1 makes a request on a disconnected device fail at once with `deviceDisconnected` on every platform instead of `characteristicNotFound` or a hang until timeout (Android `setNotifiable` CCCD failures, `autoConnect` clients after a link loss), and 3.4.2 fixes peripheral-mode notifications, which this package doesn't use. Library dependencies are unchanged
+
 ## 0.7.0
 
 - Added `DeviceBusyException`, a new `LedgerCardanoResponseCodeException` subtype for status 0x6901 (it was an `UnknownResponseCodeException`). The Ledger answers every command with 0x6901 while it still shows the screen of an earlier request, e.g. a review the app stopped waiting for, until the user answers that screen on the device. Apps can now tell the user to finish or reject the request on the Ledger instead of showing a generic error. `LedgerCardanoResponseCodeException` is sealed, so an exhaustive `switch` over it needs a `DeviceBusyException()` case; a `switch` with a `default` keeps working unchanged

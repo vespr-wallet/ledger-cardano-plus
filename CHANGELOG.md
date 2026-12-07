@@ -1,6 +1,7 @@
 ## Unreleased
 
 - Example app: `universal_ble` 3.4.2 (was 3.4.0) in the example lockfile, transitive through `ledger_flutter_plus`. 3.4.1 makes a request on a disconnected device fail at once with `deviceDisconnected` on every platform instead of `characteristicNotFound` or a hang until timeout (Android `setNotifiable` CCCD failures, `autoConnect` clients after a link loss), and 3.4.2 fixes peripheral-mode notifications, which this package doesn't use. Library dependencies are unchanged
+- Toolchain: Flutter 3.50.2 (Dart 3.14.2) for development and the example app (`.tool-versions`); the minimum SDK constraints are unchanged
 
 ## 0.7.0
 

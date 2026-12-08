@@ -2,6 +2,7 @@
 
 - Example app: `ledger_flutter_plus` 2.0.2 / `ledger_usb_plus` 1.1.2 (were 2.0.0 / 1.1.1), `material_ui` 1.12.0 (was 1.11.1), `permission_handler_platform_interface` 4.5.0 (was 4.4.1) and `petitparser` 7.2.0 (was 7.1.0) in the example lockfile. ledger_flutter_plus 2.0.1/2.0.2 run USB exchanges and BLE requests on one device one at a time, so two connections to the same Ledger no longer read each other's replies, and ledger_usb_plus 1.1.2 drops leftover replies from an abandoned exchange instead of failing the next one. The library's `ledger_flutter_plus: ^2.0.0` constraint is unchanged, so consumers see no change
 - Example app: `universal_ble` 3.4.2 (was 3.4.0) in the example lockfile, transitive through `ledger_flutter_plus`. 3.4.1 makes a request on a disconnected device fail at once with `deviceDisconnected` on every platform instead of `characteristicNotFound` or a hang until timeout (Android `setNotifiable` CCCD failures, `autoConnect` clients after a link loss), and 3.4.2 fixes peripheral-mode notifications, which this package doesn't use. Library dependencies are unchanged
+- Toolchain: Flutter 3.50.2 (Dart 3.14.2) for development and the example app (`.tool-versions`); the minimum SDK constraints are unchanged
 
 ## 0.7.0
 

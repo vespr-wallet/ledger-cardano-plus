@@ -5,6 +5,7 @@
 - Example app: `permission_handler` 13.1.1 (was 13.0.2; platform packages `permission_handler_android` 14.2.1, `_apple` 9.7.0, `_html` 0.1.5, `_windows` 0.2.8), `material_ui` 1.13.0, `cupertino_ui` 1.1.8, `xml` 7.2.0, `petitparser` 7.3.0 and `sync_http` 0.3.2 in the example lockfile. permission_handler_android 14.2.1 fixes a `SecurityException` crash when another plugin's activity result arrives with the install-packages request code. Library dependencies are unchanged, so consumers see no change
 - Toolchain: Flutter 3.50.4 (Dart 3.14.4) for development and the example app (`.tool-versions`); the minimum SDK constraints are unchanged
 - Example app: `material_ui` 1.14.0 (was 1.13.0) and `universal_ble` 3.5.0 (was 3.4.2, transitive through `ledger_flutter_plus`) in the example lockfile. universal_ble 3.5.0 makes Android `connect` report `bluetoothNotEnabled` instead of a plugin `NullPointerException` and Apple report every failed connection attempt as `connectionFailed`; the rest is Windows. Library dependencies are unchanged, so consumers see no change
+- Example app: `universal_ble` 3.5.1 (was 3.5.0, transitive through `ledger_flutter_plus`) in the example lockfile. The library code changes on Windows only; Android, iOS and web are the same as in 3.5.0
 
 ## 0.7.0
 

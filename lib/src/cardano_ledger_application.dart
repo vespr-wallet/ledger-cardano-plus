@@ -129,8 +129,17 @@ class CardanoLedgerConnection {
     );
   }
 
-  Future<CardanoVersion> getVersion() {
-    return _send(const CardanoVersionOperation());
+  CardanoVersion? _lastKnownVersion;
+
+  /// The Cardano app version last read from the device on this connection, by [getVersion] or by any method that checks
+  /// it first (e.g. [getExtendedPublicKeys], [signTransaction]). Null until then. Sends nothing to the device, so it is
+  /// safe to use after an error.
+  CardanoVersion? get lastKnownVersion => _lastKnownVersion;
+
+  Future<CardanoVersion> getVersion() async {
+    final version = await _send(const CardanoVersionOperation());
+    _lastKnownVersion = version;
+    return version;
   }
 
   Future<String> getSerialNumber() {

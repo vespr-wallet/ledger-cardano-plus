@@ -234,7 +234,7 @@ packages:
       path: ".."
       relative: true
     source: path
-    version: "0.7.0"
+    version: "0.7.1"
   ledger_flutter_plus:
     dependency: transitive
     description:
